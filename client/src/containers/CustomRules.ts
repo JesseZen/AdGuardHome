@@ -1,5 +1,6 @@
 import { connect } from 'react-redux';
 import { setRules, getFilteringStatus, handleRulesChange, checkHost } from '../actions/filtering';
+import { requireOperationLock } from '../actions/operationLock';
 
 import CustomRules from '../components/Filters/CustomRules';
 import { RootState } from '../initialState';
@@ -15,6 +16,7 @@ type DispatchProps = {
     getFilteringStatus: (...args: unknown[]) => unknown;
     handleRulesChange: (...args: unknown[]) => unknown;
     checkHost: (dispatch: any) => void;
+    requireOperationLock: (...args: unknown[]) => unknown;
 }
 
 const mapDispatchToProps: DispatchProps = {
@@ -22,6 +24,7 @@ const mapDispatchToProps: DispatchProps = {
     getFilteringStatus,
     handleRulesChange,
     checkHost,
+    requireOperationLock,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(CustomRules);

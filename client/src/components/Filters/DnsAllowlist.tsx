@@ -32,6 +32,7 @@ interface DnsAllowlistProps {
     handleRulesChange: (...args: unknown[]) => unknown;
     refreshFilters: (...args: unknown[]) => unknown;
     editFilter: (...args: unknown[]) => unknown;
+    requireOperationLock: () => boolean;
     t: (...args: unknown[]) => string;
 }
 
@@ -41,6 +42,8 @@ class DnsAllowlist extends Component<DnsAllowlistProps> {
     }
 
     handleSubmit = (values: any) => {
+        if (!this.props.requireOperationLock()) return;
+
         const { name, url } = values;
 
         const { filtering } = this.props;
@@ -54,6 +57,8 @@ class DnsAllowlist extends Component<DnsAllowlistProps> {
     };
 
     handleDelete = (url: any) => {
+        if (!this.props.requireOperationLock()) return;
+
         if (window.confirm(this.props.t('list_confirm_delete'))) {
             const whitelist = true;
 
@@ -62,16 +67,22 @@ class DnsAllowlist extends Component<DnsAllowlistProps> {
     };
 
     toggleFilter = (url: any, data: any) => {
+        if (!this.props.requireOperationLock()) return;
+
         const whitelist = true;
 
         this.props.toggleFilterStatus(url, data, whitelist);
     };
 
     handleRefresh = () => {
+        if (!this.props.requireOperationLock()) return;
+
         this.props.refreshFilters({ whitelist: true });
     };
 
     openAddFiltersModal = () => {
+        if (!this.props.requireOperationLock()) return;
+
         this.props.toggleFilteringModal({ type: MODAL_TYPE.ADD_FILTERS });
     };
 

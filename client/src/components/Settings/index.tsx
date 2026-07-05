@@ -16,6 +16,8 @@ import PageTitle from '../ui/PageTitle';
 
 import Card from '../ui/Card';
 
+import OperationLockSettingsForm from '../OperationLock/SettingsForm';
+
 import { captitalizeWords } from '../../helpers/helpers';
 import './Settings.css';
 import { SettingsData } from '../../initialState';
@@ -198,6 +200,10 @@ class Settings extends Component<SettingsProps> {
                                     setStatsConfig={setStatsConfig}
                                     resetStats={resetStats}
                                 />
+                            </div>
+
+                            <div className="col-md-12">
+                                <OperationLockSettingsForm />
                             </div>
                         </div>
                     </div>

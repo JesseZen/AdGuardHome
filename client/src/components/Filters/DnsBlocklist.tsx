@@ -24,6 +24,7 @@ interface DnsBlocklistProps {
     handleRulesChange: (...args: unknown[]) => unknown;
     refreshFilters: (...args: unknown[]) => unknown;
     editFilter: (...args: unknown[]) => unknown;
+    requireOperationLock: () => boolean;
     t: (...args: unknown[]) => string;
 }
 
@@ -33,6 +34,8 @@ class DnsBlocklist extends Component<DnsBlocklistProps> {
     }
 
     handleSubmit = (values: any) => {
+        if (!this.props.requireOperationLock()) return;
+
         const { modalFilterUrl, modalType } = this.props.filtering;
 
         switch (modalType) {
@@ -68,20 +71,28 @@ class DnsBlocklist extends Component<DnsBlocklistProps> {
     };
 
     handleDelete = (url: any) => {
+        if (!this.props.requireOperationLock()) return;
+
         if (window.confirm(this.props.t('list_confirm_delete'))) {
             this.props.removeFilter(url);
         }
     };
 
     toggleFilter = (url: any, data: any) => {
+        if (!this.props.requireOperationLock()) return;
+
         this.props.toggleFilterStatus(url, data);
     };
 
     handleRefresh = () => {
+        if (!this.props.requireOperationLock()) return;
+
         this.props.refreshFilters({ whitelist: false });
     };
 
     openSelectTypeModal = () => {
+        if (!this.props.requireOperationLock()) return;
+
         this.props.toggleFilteringModal({ type: MODAL_TYPE.SELECT_MODAL_TYPE });
     };
 

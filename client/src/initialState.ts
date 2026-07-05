@@ -385,6 +385,15 @@ export type ServicesData = {
     allGroups: any[];
 };
 
+export type OperationLockData = {
+    enabled: boolean;
+    passwordHash: string | null;
+    unlockedUntil: number;
+    isModalOpen: boolean;
+    processing: boolean;
+    error: string;
+};
+
 export type RootState = {
     access?: AccessData;
     clients?: ClientsData;
@@ -399,6 +408,7 @@ export type RootState = {
     settings?: SettingsData;
     stats?: StatsData;
     install?: InstallData;
+    operationLock?: OperationLockData;
     toasts: { notices: any[] };
     loadingBar: any;
 };
@@ -597,6 +607,14 @@ export const initialState: RootState = {
         list: {},
         allServices: [],
         allGroups: [],
+    },
+    operationLock: {
+        enabled: false,
+        passwordHash: null,
+        unlockedUntil: 0,
+        isModalOpen: false,
+        processing: false,
+        error: '',
     },
     settings: {
         processing: true,

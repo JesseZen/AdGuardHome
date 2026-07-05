@@ -27,6 +27,8 @@ import { getLogsUrlParams, setHtmlLangAttr, setUITheme } from '../../helpers/hel
 import Header from '../Header';
 
 import { getDnsStatus, getTimerStatus } from '../../actions';
+import { initOperationLock } from '../../actions/operationLock';
+import OperationLockUnlockModal from '../OperationLock/UnlockModal';
 
 import Dashboard from '../../containers/Dashboard';
 import SetupGuide from '../../containers/SetupGuide';
@@ -119,6 +121,7 @@ const App = () => {
 
     useEffect(() => {
         dispatch(getDnsStatus());
+        dispatch(initOperationLock());
 
         const handleVisibilityChange = () => {
             if (document.visibilityState === 'visible') {
@@ -226,6 +229,8 @@ const App = () => {
             <Toasts />
 
             <Icons />
+
+            <OperationLockUnlockModal />
         </HashRouter>
     );
 };

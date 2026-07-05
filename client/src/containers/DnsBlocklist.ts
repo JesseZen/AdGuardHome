@@ -10,6 +10,7 @@ import {
     handleRulesChange,
     editFilter,
 } from '../actions/filtering';
+import { requireOperationLock } from '../actions/operationLock';
 
 import DnsBlocklist from '../components/Filters/DnsBlocklist';
 
@@ -29,6 +30,7 @@ const mapDispatchToProps = {
     refreshFilters,
     handleRulesChange,
     editFilter,
+    requireOperationLock,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(DnsBlocklist);

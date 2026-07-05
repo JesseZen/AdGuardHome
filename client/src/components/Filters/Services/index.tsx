@@ -7,6 +7,7 @@ import { Form } from './Form';
 
 import Card from '../../ui/Card';
 import { getBlockedServices, getAllBlockedServices, updateBlockedServices } from '../../../actions/services';
+import { requireOperationLock } from '../../../actions/operationLock';
 
 import PageTitle from '../../ui/PageTitle';
 
@@ -40,6 +41,10 @@ const Services = () => {
             return;
         }
 
+        if (!(dispatch(requireOperationLock()) as unknown as boolean)) {
+            return;
+        }
+
         const blocked_services = Object.keys(values.blocked_services).filter(
             (service) => values.blocked_services[service],
         );
@@ -53,6 +58,10 @@ const Services = () => {
     };
 
     const handleScheduleSubmit = (values: any) => {
+        if (!(dispatch(requireOperationLock()) as unknown as boolean)) {
+            return;
+        }
+
         dispatch(
             updateBlockedServices({
                 ids: services.list.ids,

@@ -20,6 +20,7 @@ interface CustomRulesProps {
     checkHost: (...args: unknown[]) => string;
     getFilteringStatus: (...args: unknown[]) => unknown;
     handleRulesChange: (...args: unknown[]) => unknown;
+    requireOperationLock: () => boolean;
     t: (...args: unknown[]) => string;
 }
 
@@ -45,6 +46,8 @@ class CustomRules extends Component<CustomRulesProps> {
     };
 
     handleRulesSubmit = () => {
+        if (!this.props.requireOperationLock()) return;
+
         this.props.setRules(this.props.filtering.userRules);
     };
 
