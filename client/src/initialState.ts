@@ -394,6 +394,78 @@ export type OperationLockData = {
     error: string;
 };
 
+export type AnalyticsTimeRange = 'day' | 'week' | 'month';
+
+export type VisitedSiteStat = {
+    domain: string;
+    count: number;
+    percent: number;
+    activeDurationMin: number;
+};
+
+export type BlockedReasonStat = {
+    reason: string;
+    label: string;
+    count: number;
+    color: string;
+};
+
+export type BlockedRecord = {
+    time: string;
+    domain: string;
+    reason: string;
+    reasonLabel: string;
+};
+
+export type SiteDetail = {
+    domain: string;
+    count: number;
+    avgElapsedMs: number;
+    firstSeen: string;
+    lastSeen: string;
+    activeHours: number[];
+    category: string;
+};
+
+export type TimeHeatmapCell = { day: number; hour: number; count: number };
+export type TimeHeatmap = TimeHeatmapCell[];
+
+export type SessionsStats = {
+    total: number;
+    avgDurationMin: number;
+    longestDurationMin: number;
+};
+
+export type InterestStat = {
+    category: string;
+    count: number;
+};
+
+export type BehaviorInsight = {
+    key: string;
+    label: string;
+    value: string;
+    hint: string;
+};
+
+export type AnalyticsData = {
+    processing: boolean;
+    timeRange: AnalyticsTimeRange;
+    error: string | null;
+    lastUpdated: number | null;
+    visitedSites: VisitedSiteStat[];
+    queryTrend: { time: string; value: number }[];
+    blockedReasons: BlockedReasonStat[];
+    blockedRecords: BlockedRecord[];
+    blockedFrequency: { time: string; value: number }[];
+    siteDetails: SiteDetail[];
+    timeHeatmap: TimeHeatmap;
+    sessions: SessionsStats;
+    interests: InterestStat[];
+    habitSummary: string;
+    behaviorInsights: BehaviorInsight[];
+};
+
 export type RootState = {
     access?: AccessData;
     clients?: ClientsData;
@@ -407,6 +479,7 @@ export type RootState = {
     services?: ServicesData;
     settings?: SettingsData;
     stats?: StatsData;
+    analytics?: AnalyticsData;
     install?: InstallData;
     operationLock?: OperationLockData;
     toasts: { notices: any[] };
@@ -646,6 +719,23 @@ export const initialState: RootState = {
         enabled: true,
         topUpstreamsAvgTime: [],
         topUpstreamsResponses: [],
+    },
+    analytics: {
+        processing: true,
+        timeRange: 'day',
+        error: null,
+        lastUpdated: null,
+        visitedSites: [],
+        queryTrend: [],
+        blockedReasons: [],
+        blockedRecords: [],
+        blockedFrequency: [],
+        siteDetails: [],
+        timeHeatmap: [],
+        sessions: { total: 0, avgDurationMin: 0, longestDurationMin: 0 },
+        interests: [],
+        habitSummary: '',
+        behaviorInsights: [],
     },
     toasts: { notices: [] },
     loadingBar: {},

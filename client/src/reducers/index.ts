@@ -15,6 +15,7 @@ import settings from './settings';
 import dashboard from './dashboard';
 import dhcp from './dhcp';
 import operationLock from './operationLock';
+import analytics from './analytics';
 
 export default combineReducers({
     settings,
@@ -31,5 +32,6 @@ export default combineReducers({
     stats,
     dnsConfig,
     operationLock,
+    analytics,
     loadingBar: loadingBarReducer,
 });

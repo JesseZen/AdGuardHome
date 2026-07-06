@@ -20,7 +20,7 @@ import Icons from '../ui/Icons';
 import i18n from '../../i18n';
 
 import Loading from '../ui/Loading';
-import { FILTERS_URLS, MENU_URLS, SETTINGS_URLS, THEMES } from '../../helpers/constants';
+import { FILTERS_URLS, MENU_URLS, SETTINGS_URLS, ANALYTICS_URLS, THEMES } from '../../helpers/constants';
 
 import { getLogsUrlParams, setHtmlLangAttr, setUITheme } from '../../helpers/helpers';
 
@@ -47,6 +47,7 @@ import Services from '../Filters/Services';
 
 import Logs from '../Logs';
 import ProtectionTimer from '../ProtectionTimer';
+import Analytics from '../../containers/Analytics';
 import { RootState } from '../../initialState';
 
 const ROUTES = [
@@ -58,6 +59,10 @@ const ROUTES = [
     {
         path: [`${MENU_URLS.logs}${getLogsUrlParams(':search?', ':response_status?')}`, MENU_URLS.logs],
         component: Logs,
+    },
+    {
+        path: ANALYTICS_URLS.analytics,
+        component: Analytics,
     },
     {
         path: MENU_URLS.guide,

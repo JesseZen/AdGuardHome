@@ -5,7 +5,7 @@ import { NavLink } from 'react-router-dom';
 import enhanceWithClickOutside from 'react-click-outside';
 import classnames from 'classnames';
 import { Trans, withTranslation } from 'react-i18next';
-import { SETTINGS_URLS, FILTERS_URLS, MENU_URLS } from '../../helpers/constants';
+import { SETTINGS_URLS, FILTERS_URLS, MENU_URLS, ANALYTICS_URLS } from '../../helpers/constants';
 
 import Dropdown from '../ui/Dropdown';
 
@@ -29,10 +29,16 @@ const MENU_ITEMS = [
         order: 3,
     },
     {
+        route: ANALYTICS_URLS.analytics,
+        icon: 'dashboard',
+        text: 'analytics',
+        order: 4,
+    },
+    {
         route: MENU_URLS.guide,
         icon: 'setup',
         text: 'setup_guide',
-        order: 4,
+        order: 5,
     },
 ];
 

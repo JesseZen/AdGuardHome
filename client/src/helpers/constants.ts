@@ -141,6 +141,10 @@ export const MENU_URLS = {
     guide: '/guide',
 };
 
+export const ANALYTICS_URLS = {
+    analytics: '/analytics',
+};
+
 export const SETTINGS_URLS = {
     encryption: '/encryption',
     dhcp: '/dhcp',
